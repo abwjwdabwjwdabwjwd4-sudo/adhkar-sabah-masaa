@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أذكار الصباح والمساء - أبو جود</title>
+<style>
+body{font-family:Tahoma;background:#f1f6f2;color:#174b35;margin:0;text-align:center}
+header{background:#075b45;color:white;padding:30px 10px;border-radius:0 0 25px 25px}
+h1{font-size:25px}
+nav{display:flex;gap:10px;padding:15px}
+button{padding:14px;border:0;border-radius:12px;font-size:17px;cursor:pointer}
+nav button{flex:1;background:#dcebe2;color:#075b45}
+.active,.counter{background:#075b45;color:white}
+main{padding:10px}
+.card{background:white;margin:14px 0;padding:20px;border-radius:17px;line-height:2}
+.dhikr{font-size:20px}
+.count{color:#087451;font-weight:bold}
+.counter{width:100%;margin-top:12px}
+.reset{width:100%;background:#e0eae3;color:#075b45}
+footer{padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 أذكار الصباح والمساء</h1>
+<p>اذكر الله تطمئن القلوب</p>
+<p>إعداد وملكية أبو جود</p>
+</header>
+<nav>
+<button id="morning" class="active" onclick="show('morning')">☀️ أذكار الصباح</button>
+<button id="evening" onclick="show('evening')">🌙 أذكار المساء</button>
+</nav>
+<main>
+<h3 id="heading">أذكار الصباح</h3>
+<div id="list"></div>
+<button class="reset" onclick="resetAll()">إعادة الأذكار</button>
+</main>
+<footer>اللهم اجعلنا من الذاكرين الله كثيراً 🤲<br>© أبو جود</footer>
+<script>
+const data={
+morning:[
+["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","1"],
+["اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","1"],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.","3"],
+["سبحان الله وبحمده.","100"],
+["أستغفر الله وأتوب إليه.","100"],
+["اللهم صل وسلم على نبينا محمد.","10"]
+],
+evening:[
+["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","1"],
+["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","1"],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.","3"],
+["أعوذ بكلمات الله التامات من شر ما خلق.","3"],
+["سبحان الله وبحمده.","100"],
+["أستغفر الله وأتوب إليه.","100"],
+["اللهم صل وسلم على نبينا محمد.","10"]
+]};
+let current='morning',counts={};
+function show(type){
+current=type;
+document.getElementById('morning').classList.toggle('active',type==='morning');
+document.getElementById('evening').classList.toggle('active',type==='evening');
+document.getElementById('heading').textContent=type==='morning'?'☀️ أذكار الصباح':'🌙 أذكار المساء';
+render();
+}
+function render(){
+document.getElementById('list').innerHTML=data[current].map((item,i)=>{
+let key=current+i,n=counts[key]||0,total=Number(item[1]);
+return `<div class="card"><div class="dhikr">${item[0]}</div><p class="count">التكرار: ${n} / ${total}</p><button class="counter" ${n>=total?'disabled':''} onclick="inc('${key}')">${n>=total?'✓ تم الذكر':'اضغط للتسبيح'}</button></div>`;
+}).join('');
+}
+function inc(key){let i=Number(key.slice(-1));counts[key]=Math.min((counts[key]||0)+1,Number(data[current][i][1]));render();}
+function resetAll(){if(confirm('إعادة الأذكار؟')){counts={};render();}}
+show('morning');
+</script>
+</body>
+</html>
